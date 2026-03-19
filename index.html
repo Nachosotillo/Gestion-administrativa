@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión Administrativa · Resumen Interactivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1a1f2e;
+    --surface: #1f2535;
+    --border: #2a3048;
+    --accent: #4f8aff;
+    --accent2: #7c5cff;
+    --accent3: #00d4aa;
+    --accent4: #ff6b6b;
+    --accent5: #ffd166;
+    --text: #e8eaf0;
+    --text2: #9ba3bc;
+    --text3: #6b7494;
+    --grad1: linear-gradient(135deg, #4f8aff 0%, #7c5cff 100%);
+    --grad2: linear-gradient(135deg, #00d4aa 0%, #4f8aff 100%);
+    --grad3: linear-gradient(135deg, #ff6b6b 0%, #ffd166 100%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 32px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(79,138,255,.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(124,92,255,.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(79,138,255,.12); border: 1px solid rgba(79,138,255,.3);
+    color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 20px; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-size: clamp(28px,5vw,52px); font-weight: 800;
+    line-height: 1.1; letter-spacing: -.02em;
+    background: linear-gradient(135deg, #fff 30%, #9ba3bc 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
+  }
+  .hero p { color: var(--text2); font-size: 15px; max-width: 560px; line-height: 1.7; margin-bottom: 28px; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text2); font-size: 12px; padding: 5px 12px; border-radius: 20px;
+    cursor: pointer; transition: all .2s;
+  }
+  .pill:hover, .pill.active {
+    background: rgba(79,138,255,.15); border-color: var(--accent); color: var(--accent);
+  }
+
+  /* ── LAYOUT ── */
+  .layout { display: flex; max-width: 1200px; margin: 0 auto; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 260px; min-width: 260px; background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 28px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  .nav-section { padding: 0 16px 8px; }
+  .nav-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--text3); padding: 12px 8px 8px; display: block;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 8px;
+    color: var(--text2); font-size: 13px; font-weight: 400;
+    cursor: pointer; transition: all .18s; margin-bottom: 2px;
+    text-decoration: none;
+  }
+  .nav-item:hover { background: var(--surface); color: var(--text); }
+  .nav-item.active { background: rgba(79,138,255,.15); color: var(--accent); font-weight: 500; }
+  .nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+
+  /* ── MAIN ── */
+  .main { flex: 1; min-width: 0; padding: 32px 36px; }
+
+  /* ── SECTIONS ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── MODULE CARD ── */
+  .module {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+    margin-bottom: 20px; overflow: hidden; transition: border-color .2s;
+  }
+  .module:hover { border-color: rgba(79,138,255,.3); }
+  .module-header {
+    display: flex; align-items: center; gap: 14px; padding: 20px 22px;
+    cursor: pointer; user-select: none;
+  }
+  .module-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .module-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; flex: 1; }
+  .module-badge {
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 12px;
+    background: rgba(79,138,255,.1); color: var(--accent); border: 1px solid rgba(79,138,255,.2);
+  }
+  .module-arrow { color: var(--text3); transition: transform .25s; font-size: 13px; }
+  .module-body { padding: 0 22px 22px; display: none; }
+  .module.open .module-body { display: block; }
+  .module.open .module-arrow { transform: rotate(90deg); }
+
+  /* ── CONTENT STYLES ── */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 14px; margin: 14px 0; }
+  .concept-card {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; transition: all .2s;
+  }
+  .concept-card:hover { border-color: rgba(79,138,255,.35); transform: translateY(-2px); }
+  .concept-card h4 { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 7px; }
+  .concept-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  .info-block {
+    background: var(--bg3); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0;
+    padding: 14px 16px; margin: 12px 0; font-size: 13.5px; color: var(--text2); line-height: 1.7;
+  }
+  .info-block.green { border-color: var(--accent3); }
+  .info-block.red { border-color: var(--accent4); }
+  .info-block.yellow { border-color: var(--accent5); }
+  .info-block strong { color: var(--text); font-weight: 600; }
+
+  .formula-box {
+    background: #090c14; border: 1px solid #2a3048; border-radius: 10px;
+    padding: 16px 20px; margin: 14px 0; font-family: 'DM Mono', monospace;
+    font-size: 14px; color: var(--accent3); text-align: center; letter-spacing: .02em;
+  }
+  .formula-box .label { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--text3); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .1em; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .tag {
+    font-size: 11.5px; padding: 4px 11px; border-radius: 8px; font-weight: 500;
+    background: rgba(79,138,255,.1); color: var(--accent); border: 1px solid rgba(79,138,255,.2);
+  }
+  .tag.green { background: rgba(0,212,170,.1); color: var(--accent3); border-color: rgba(0,212,170,.2); }
+  .tag.red { background: rgba(255,107,107,.1); color: var(--accent4); border-color: rgba(255,107,107,.2); }
+  .tag.yellow { background: rgba(255,209,102,.1); color: var(--accent5); border-color: rgba(255,209,102,.2); }
+
+  .step-list { list-style: none; margin: 12px 0; }
+  .step-list li {
+    display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border);
+    font-size: 13.5px; color: var(--text2); line-height: 1.6; align-items: flex-start;
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; font-family: 'Syne', sans-serif;
+    background: var(--grad1); color: #fff;
+  }
+  .step-list li strong { color: var(--text); }
+
+  .compare-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+  .compare-table th {
+    background: var(--bg3); color: var(--accent); font-weight: 600; font-family: 'Syne', sans-serif;
+    font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase;
+    padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--border);
+  }
+  .compare-table td { padding: 10px 14px; color: var(--text2); border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: rgba(79,138,255,.04); color: var(--text); }
+  .compare-table .val { font-family: 'DM Mono', monospace; color: var(--accent3); }
+  .compare-table .tipo { font-weight: 600; color: var(--text); }
+
+  h2.section-title {
+    font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800;
+    margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+  }
+  h3.sub { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text2); margin: 18px 0 8px; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* ── QUIZ ── */
+  .quiz-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    margin-bottom: 16px;
+  }
+  .quiz-q { font-size: 15px; font-weight: 500; margin-bottom: 16px; line-height: 1.6; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 16px; cursor: pointer; font-size: 13.5px; color: var(--text2);
+    transition: all .18s; text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--accent); color: var(--text); }
+  .quiz-opt.correct { background: rgba(0,212,170,.12); border-color: var(--accent3); color: var(--accent3); }
+  .quiz-opt.wrong { background: rgba(255,107,107,.12); border-color: var(--accent4); color: var(--accent4); }
+  .quiz-feedback { font-size: 13px; margin-top: 12px; padding: 10px 14px; border-radius: 8px; display: none; line-height: 1.6; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(0,212,170,.1); color: var(--accent3); border: 1px solid rgba(0,212,170,.2); }
+  .quiz-feedback.fail { background: rgba(255,107,107,.1); color: var(--accent4); border: 1px solid rgba(255,107,107,.2); }
+
+  /* ── CALCULADORA ── */
+  .calc-wrap {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+  }
+  .calc-tabs { display: flex; border-bottom: 1px solid var(--border); }
+  .calc-tab {
+    flex: 1; padding: 14px; text-align: center; font-size: 13px; font-weight: 600;
+    color: var(--text3); cursor: pointer; transition: all .18s; font-family: 'Syne', sans-serif;
+    border-bottom: 2px solid transparent;
+  }
+  .calc-tab.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(79,138,255,.05); }
+  .calc-panel { padding: 26px; display: none; }
+  .calc-panel.active { display: block; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1/-1; }
+  label { font-size: 12px; font-weight: 600; color: var(--text3); letter-spacing: .06em; text-transform: uppercase; }
+  input, select {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
+    color: var(--text); font-size: 14px; padding: 11px 14px; font-family: 'DM Sans', sans-serif;
+    transition: border-color .18s; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  input[type=range] { padding: 6px 0; background: none; accent-color: var(--accent); }
+  .range-val { font-family: 'DM Mono', monospace; color: var(--accent); font-size: 13px; text-align: right; }
+
+  .btn-calc {
+    width: 100%; padding: 13px; border-radius: 12px; border: none; cursor: pointer;
+    font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
+    background: var(--grad1); color: #fff; transition: opacity .18s, transform .1s;
+  }
+  .btn-calc:hover { opacity: .9; }
+  .btn-calc:active { transform: scale(.98); }
+
+  .result-box {
+    background: #090c14; border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; margin-top: 22px; display: none;
+  }
+  .result-box.show { display: block; }
+  .result-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    text-align: center;
+  }
+  .kpi-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .kpi-val { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 500; color: var(--accent3); }
+  .kpi-val.blue { color: var(--accent); }
+  .kpi-val.red { color: var(--accent4); }
+  .kpi-val.yellow { color: var(--accent5); }
+
+  .amort-table-wrap { overflow-x: auto; margin-top: 16px; }
+  .amort-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 580px; }
+  .amort-table th {
+    background: var(--bg3); color: var(--accent); font-weight: 700; padding: 9px 12px;
+    text-align: right; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .04em;
+    border-bottom: 2px solid var(--border);
+  }
+  .amort-table th:first-child { text-align: center; }
+  .amort-table td { padding: 8px 12px; text-align: right; color: var(--text2); border-bottom: 1px solid rgba(42,48,72,.5); font-family: 'DM Mono', monospace; font-size: 12px; }
+  .amort-table td:first-child { text-align: center; color: var(--text3); font-size: 11px; }
+  .amort-table tr:last-child td { color: var(--text); font-weight: 600; border-top: 2px solid var(--border); border-bottom: none; }
+  .amort-table .cap { color: var(--accent3); }
+  .amort-table .int { color: var(--accent4); }
+  .amort-table .saldo { color: var(--accent5); }
+
+  /* ── PORTER ── */
+  .porter-ring {
+    position: relative; width: 340px; height: 340px; margin: 24px auto;
+  }
+  .porter-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 110px; height: 110px; border-radius: 50%;
+    background: var(--grad1); display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 11px; font-weight: 700; color: #fff;
+    font-family: 'Syne', sans-serif; box-shadow: 0 0 40px rgba(79,138,255,.4);
+    line-height: 1.3; padding: 8px;
+  }
+  .porter-node {
+    position: absolute; width: 90px; height: 90px; border-radius: 14px;
+    background: var(--bg3); border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 10.5px; font-weight: 600; color: var(--text2);
+    line-height: 1.3; padding: 8px; cursor: pointer; transition: all .2s;
+  }
+  .porter-node:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
+  .porter-node:nth-child(2) { top: 0; left: 50%; transform: translateX(-50%); }
+  .porter-node:nth-child(3) { bottom: 0; left: 50%; transform: translateX(-50%); }
+  .porter-node:nth-child(4) { left: 0; top: 50%; transform: translateY(-50%); }
+  .porter-node:nth-child(5) { right: 0; top: 50%; transform: translateY(-50%); }
+  .porter-node:nth-child(6) { bottom: 14px; right: 14px; }
+
+  /* ── INCOTERMS ── */
+  .incoterm-row {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+    cursor: pointer; transition: all .18s;
+  }
+  .incoterm-row:hover { border-color: var(--accent); }
+  .incoterm-code {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: var(--accent);
+    width: 52px; flex-shrink: 0;
+  }
+  .incoterm-name { font-size: 13px; font-weight: 500; flex: 1; }
+  .incoterm-detail { font-size: 12px; color: var(--text3); }
+  .incoterm-expand { font-size: 11px; padding: 4px 0 10px 0; color: var(--text2); line-height: 1.7; display: none; border-top: 1px solid var(--border); margin-top: 10px; }
+  .incoterm-row.open .incoterm-expand { display: block; }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap { background: var(--border); border-radius: 4px; height: 4px; margin-bottom: 4px; }
+  .progress-bar { height: 100%; border-radius: 4px; background: var(--grad1); transition: width .5s; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .section.active { animation: fadeIn .25s ease; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px) {
+    .sidebar { display: none; }
+    .main { padding: 20px 16px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .hero { padding: 32px 16px 24px; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .highlight { color: var(--accent3); font-weight: 600; }
+  .warn { color: var(--accent5); font-weight: 600; }
+  .danger { color: var(--accent4); font-weight: 600; }
+
+  .chart-bar-wrap { margin: 16px 0; }
+  .chart-bar-item { margin-bottom: 10px; }
+  .chart-bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  .chart-bar-bg { background: var(--border); border-radius: 4px; height: 8px; }
+  .chart-bar-fill { height: 100%; border-radius: 4px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+
+  .amort-chart { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0; padding: 0 4px; }
+  .amort-bar-group { flex: 1; display: flex; gap: 1px; align-items: flex-end; }
+  .amort-bar { flex: 1; border-radius: 2px 2px 0 0; min-height: 3px; transition: all .5s; }
+  .amort-bar.cap-bar { background: var(--accent3); opacity: .85; }
+  .amort-bar.int-bar { background: var(--accent4); opacity: .85; }
+  .chart-legend { display: flex; gap: 16px; font-size: 11px; color: var(--text3); margin-top: 8px; }
+  .chart-legend span { display: flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+  /* Tooltip */
+  [data-tip] { position: relative; cursor: help; }
+  [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%);
+    background: #1f2535; border: 1px solid var(--border); color: var(--text);
+    font-size: 12px; padding: 8px 12px; border-radius: 8px; white-space: nowrap;
+    z-index: 100; box-shadow: 0 8px 24px rgba(0,0,0,.4); pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">📚 Resumen Interactivo</div>
+    <h1>Gestión Administrativa<br>& Transporte Internacional</h1>
+    <p>Todo lo que necesitas para dominar la teoría y resolver cualquier ejercicio. Incluye calculadora de amortización financiera y contable.</p>
+    <div class="hero-pills">
+      <span class="pill active" onclick="goTo('teoria')">🧠 Teoría</span>
+      <span class="pill" onclick="goTo('incoterms')">🌍 Incoterms</span>
+      <span class="pill" onclick="goTo('calc')">🔢 Calculadora</span>
+      <span class="pill" onclick="goTo('quiz')">⚡ Quiz</span>
+      <span class="pill" onclick="goTo('cheat')">📋 Cheat Sheet</span>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="nav-section">
+    <span class="nav-label">Navegación</span>
+    <a class="nav-item active" onclick="goTo('teoria')"><span class="nav-icon">🧠</span>Teoría Completa</a>
+    <a class="nav-item" onclick="goTo('incoterms')"><span class="nav-icon">🌍</span>Incoterms</a>
+    <a class="nav-item" onclick="goTo('calc')"><span class="nav-icon">🔢</span>Calculadora</a>
+    <a class="nav-item" onclick="goTo('quiz')"><span class="nav-icon">⚡</span>Quiz de Práctica</a>
+    <a class="nav-item" onclick="goTo('cheat')"><span class="nav-icon">📋</span>Cheat Sheet</a>
+  </div>
+  <div class="nav-section">
+    <span class="nav-label">Módulos de Teoría</span>
+    <a class="nav-item" onclick="goTo('teoria'); toggleMod('mod1')"><span class="nav-icon">🚀</span>Emprendimiento</a>
+    <a class="nav-item" onclick="goTo('teoria'); toggleMod('mod2')"><span class="nav-icon">🏢</span>Formas Jurídicas</a>
+    <a class="nav-item" onclick="goTo('teoria'); toggleMod('mod3')"><span class="nav-icon">🏦</span>Finanzas</a>
+    <a class="nav-item" onclick="goTo('teoria'); toggleMod('mod4')"><span class="nav-icon">📄</span>Compraventa</a>
+    <a class="nav-item" onclick="goTo('teoria'); toggleMod('mod5')"><span class="nav-icon">📉</span>Amortización</a>
+    <a class="nav-item" onclick="goTo('teoria'); toggleMod('mod6')"><span class="nav-icon">🏗️</span>Porter</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ══════════════════ TEORÍA ══════════════════ -->
+<div id="s-teoria" class="section active">
+  <h2 class="section-title">🧠 Teoría Completa</h2>
+
+  <!-- MOD 1: EMPRENDIMIENTO -->
+  <div class="module" id="mod1">
+    <div class="module-header" onclick="toggleMod('mod1')">
+      <div class="module-icon" style="background:linear-gradient(135deg,#4f8aff22,#7c5cff22)">🚀</div>
+      <div class="module-title">Emprendimiento e Innovación</div>
+      <div class="module-badge">Fundamentos</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <h3 class="sub">¿Qué hace un emprendedor?</h3>
+      <div class="concept-grid">
+        <div class="concept-card"><h4>Visión de Negocio</h4><p>Anticiparse a las tendencias del mercado antes de que sucedan.</p></div>
+        <div class="concept-card"><h4>Gestión Tecnológica</h4><p>Evaluar capacidad de inversión y gestión de información tecnológica.</p></div>
+        <div class="concept-card"><h4>Innovación (Schumpeter)</h4><p>Arte de transformar ideas creativas en productos o servicios nuevos que el mercado valore.</p></div>
+        <div class="concept-card"><h4>Rol del Emprendedor</h4><p>= Actitudes + Habilidades + Motivación, todo condicionado por sus valores.</p></div>
+      </div>
+      <h3 class="sub">Habilidades clave</h3>
+      <div class="tag-row">
+        <span class="tag">Iniciativa</span><span class="tag">Capacidad de trabajo</span>
+        <span class="tag">Delegar</span><span class="tag">Optimismo</span>
+        <span class="tag">Creatividad</span><span class="tag">Liderazgo</span>
+      </div>
+      <div class="info-block red">⚠️ <strong>Riesgos del emprendedor:</strong> Incertidumbre laboral, riesgos económicos y estrés. La medalla tiene dos caras.</div>
+
+      <h3 class="sub">Caminos para Innovar</h3>
+      <ul class="step-list">
+        <li><div class="step-num">P</div><div><strong>En el Producto:</strong> Nuevas características, cambio de envase, eliminar atributos molestos.</div></li>
+        <li><div class="step-num">Pr</div><div><strong>En el Proceso:</strong> Mejorar cómo se producen las cosas → más competitividad.</div></li>
+        <li><div class="step-num">M</div><div><strong>En el Mercado:</strong> Dirigirse a un nuevo segmento de clientes.</div></li>
+        <li><div class="step-num">F</div><div><strong>En la Financiación:</strong> Fuentes internas (sin deuda) o externas (asumiendo deuda). Crowdfunding, Business Angels.</div></li>
+      </ul>
+
+      <h3 class="sub">Plan de Empresa</h3>
+      <div class="info-block green">📋 <strong>Definición:</strong> Documento que analiza una oportunidad de negocio para comprobar su viabilidad técnica y económica. Debe contener: equipo emprendedor, producto/servicio, necesidades financieras, riesgos y rentabilidad esperada.</div>
+    </div>
+  </div>
+
+  <!-- MOD 2: FORMAS JURÍDICAS -->
+  <div class="module" id="mod2">
+    <div class="module-header" onclick="toggleMod('mod2')">
+      <div class="module-icon" style="background:linear-gradient(135deg,#00d4aa22,#4f8aff22)">🏢</div>
+      <div class="module-title">Formas Jurídicas y Sociedades</div>
+      <div class="module-badge">Derecho Empresarial</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <h3 class="sub">Clasificación de Empresas</h3>
+      <div class="concept-grid">
+        <div class="concept-card"><h4>Por Tamaño</h4><p>Micro (&lt;10, &lt;2M€) · Pequeña (10-50, 2-10M€) · Mediana (50-250, 10-50M€) · Grande (&gt;43M€ balance)</p></div>
+        <div class="concept-card"><h4>Por Capital</h4><p>Privada (particulares) · Pública (Estado) · Mixta (ambas)</p></div>
+        <div class="concept-card"><h4>Por Sector</h4><p>Primario (materias primas) · Secundario (transformación) · Terciario (servicios)</p></div>
+        <div class="concept-card"><h4>Por Forma Jurídica</h4><p>Individual (propietario único, resp. ilimitada) · Social (conjunto de personas, resp. limitada)</p></div>
+      </div>
+
+      <h3 class="sub">Tabla Comparativa de Formas Jurídicas</h3>
+      <div style="overflow-x:auto">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Tipo</th><th>Socios</th><th>Responsabilidad</th><th>Capital Mín.</th><th>Tributa</th><th>Contabilidad PGC</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="tipo">E. Individual</td><td>1</td><td class="red">Ilimitada</td><td class="val">0€</td><td>IRPF</td><td>No obligada</td></tr>
+          <tr><td class="tipo">S.C.P. / C.B.</td><td>≥2</td><td class="red">Ilimitada</td><td class="val">0€</td><td>IRPF</td><td>No obligada</td></tr>
+          <tr><td class="tipo">S.R.L.</td><td>≥1</td><td class="green">Limitada</td><td class="val">3.005,06€</td><td>I.S.</td><td>Obligada</td></tr>
+          <tr><td class="tipo">S.A.</td><td>≥1</td><td class="green">Limitada</td><td class="val">60.101,21€</td><td>I.S.</td><td>Obligada</td></tr>
+          <tr><td class="tipo">S. Laboral</td><td>≥3</td><td class="green">Limitada</td><td>—</td><td>I.S.</td><td>Obligada</td></tr>
+          <tr><td class="tipo">Cooperativa</td><td>—</td><td class="green">Limitada</td><td>—</td><td>I.S.</td><td>Obligada</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="info-block yellow">⚠️ <strong>S.A.:</strong> Se puede arrancar desembolsando solo el 25% del capital mínimo. La S.R.L. tiene participaciones; la S.A. tiene acciones cotizables.</div>
+      <div class="info-block">🏗️ <strong>Fondos de reserva obligatorios:</strong> S.R.L. → reserva legal previa a dividendos. Cooperativa → 50% de beneficios al fondo de reserva. Soc. Laboral → 10% al Fondo de Reserva Obligatoria.</div>
+
+      <h3 class="sub">Responsabilidad del Propietario</h3>
+      <div class="concept-grid">
+        <div class="concept-card"><h4>🔴 Ilimitada</h4><p>Responde con bienes de la empresa Y bienes personales. Alto riesgo.</p></div>
+        <div class="concept-card"><h4>🟢 Limitada</h4><p>Solo el capital/bienes de la empresa. Patrimonio personal protegido.</p></div>
+        <div class="concept-card"><h4>Ética</h4><p>Respetar valores, personas y medio ambiente. Más allá de la ley.</p></div>
+        <div class="concept-card"><h4>Filantrópica</h4><p>Financiar proyectos que mejoren calidad de vida y medio ambiente.</p></div>
+      </div>
+
+      <h3 class="sub">8 Pasos para Crear una S.L. o S.A.</h3>
+      <ul class="step-list">
+        <li><div class="step-num">1</div><div><strong>Certificado Negativo del Nombre</strong> — Registro Mercantil Central. Hasta 5 opciones. Válido 3 meses.</div></li>
+        <li><div class="step-num">2</div><div><strong>Cuenta Bancaria</strong> — A nombre de la empresa "en constitución" con el capital inicial.</div></li>
+        <li><div class="step-num">3</div><div><strong>Estatutos + Notario</strong> — Escritura de Constitución con DNI, estatutos, certificado nombre y bancario.</div></li>
+        <li><div class="step-num">4</div><div><strong>Pagar Impuestos</strong> — 30 días hábiles para liquidar ITP (1% del capital) mediante Modelo 600.</div></li>
+        <li><div class="step-num">5</div><div><strong>Registro Mercantil</strong> — S.L.: 2 meses | S.A.: 1 mes. Provisión 60€. Aquí nace la personalidad jurídica.</div></li>
+        <li><div class="step-num">6</div><div><strong>Hacienda</strong> — CIF definitivo (el provisional dura 6 meses) + Modelo 036.</div></li>
+        <li><div class="step-num">7</div><div><strong>Trámites de Trabajo</strong> — Código Cuenta Cotización + afiliación empleados + libro de visitas.</div></li>
+        <li><div class="step-num">8</div><div><strong>Ayuntamiento</strong> — Solo si hay local: Licencia de Apertura, Obras o cambio de titular.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MOD 3: FINANZAS -->
+  <div class="module" id="mod3">
+    <div class="module-header" onclick="toggleMod('mod3')">
+      <div class="module-icon" style="background:linear-gradient(135deg,#ffd16622,#ff6b6b22)">🏦</div>
+      <div class="module-title">Finanzas y Fuentes de Financiación</div>
+      <div class="module-badge">Finanzas</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <h3 class="sub">Estructura Económica vs. Financiera</h3>
+      <div class="concept-grid">
+        <div class="concept-card"><h4>Activo (Estructura Económica)</h4><p>Conjunto de inversiones realizadas: locales, maquinaria, inventario…</p></div>
+        <div class="concept-card"><h4>Pasivo + PN (Estructura Financiera)</h4><p>Recursos que financian esos activos. Pueden ser propios o ajenos.</p></div>
+      </div>
+      <div class="formula-box"><div class="label">Regla de Oro</div>Rentabilidad de la Inversión > Coste de Financiación</div>
+
+      <h3 class="sub">Fuentes de Financiación</h3>
+      <table class="compare-table">
+        <thead><tr><th>Tipo</th><th>Ejemplos</th></tr></thead>
+        <tbody>
+          <tr><td class="tipo">Propias</td><td>Reservas, amortizaciones</td></tr>
+          <tr><td class="tipo">Ajenas L/P</td><td>Préstamos, Leasing, Renting, Subvenciones, Participativos</td></tr>
+          <tr><td class="tipo">Ajenas C/P</td><td>Descuento comercial, créditos, factoring, confirming, microcréditos</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">TAE vs TIN</h3>
+      <div class="info-block green"><strong>TIN (Tipo de Interés Nominal):</strong> Solo el porcentaje puro del interés.<br><strong>TAE (Tasa Anual Equivalente):</strong> TIN + comisiones + plazos. Es el coste REAL. <span class="highlight">Siempre compara por TAE, nunca por TIN.</span></div>
+      <div class="formula-box"><div class="label">Ejemplo TAE</div>20.000€ al 4% TAE → 800€ de intereses al año</div>
+
+      <h3 class="sub">Renting vs Leasing vs Compra</h3>
+      <table class="compare-table">
+        <thead><tr><th></th><th>Renting</th><th>Leasing</th><th>Compra</th></tr></thead>
+        <tbody>
+          <tr><td>¿Opción de compra?</td><td class="red">❌ No</td><td class="green">✅ Sí</td><td>—</td></tr>
+          <tr><td>Mantenimiento</td><td class="green">Empresa renting</td><td class="red">Cliente</td><td class="red">Cliente</td></tr>
+          <tr><td>Cuotas</td><td>Más altas</td><td>Más bajas</td><td>—</td></tr>
+          <tr><td>Riesgo activo</td><td class="green">Empresa renting</td><td class="red">Cliente</td><td class="red">Cliente</td></tr>
+          <tr><td>Fiscal</td><td>Gasto arrendamiento (IVA deducible)</td><td>Normas bancarias</td><td>IVA + amortización deducible</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">Subvenciones y Ayudas</h3>
+      <div class="tag-row">
+        <span class="tag green">UE: Fondos Estructurales</span>
+        <span class="tag green">Fondos de Cohesión</span>
+        <span class="tag green">BEI</span>
+        <span class="tag">Ministerios</span>
+        <span class="tag">CC.AA.</span>
+        <span class="tag">ICO</span>
+      </div>
+      <div class="info-block yellow">🏆 Las subvenciones se otorgan sin contraprestación directa pero exigen cumplir objetivos (contratar grupos específicos, tecnología) mediante concurrencia competitiva.</div>
+    </div>
+  </div>
+
+  <!-- MOD 4: COMPRAVENTA -->
+  <div class="module" id="mod4">
+    <div class="module-header" onclick="toggleMod('mod4')">
+      <div class="module-icon" style="background:linear-gradient(135deg,#7c5cff22,#4f8aff22)">📄</div>
+      <div class="module-title">Contrato de Compraventa</div>
+      <div class="module-badge">Contratos</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <h3 class="sub">Definición y Tipos</h3>
+      <div class="concept-grid">
+        <div class="concept-card"><h4>Compraventa Mercantil</h4><p>Compra de bienes muebles con intención de <strong>revender</strong> (igual o transformados) obteniendo lucro.</p></div>
+        <div class="concept-card"><h4>Compraventa Civil</h4><p>Una parte no es empresa, o la empresa compra para <strong>consumo propio</strong>.</p></div>
+      </div>
+
+      <h3 class="sub">Los 4 Elementos del Contrato</h3>
+      <ul class="step-list">
+        <li><div class="step-num">1</div><div><strong>Elementos Personales:</strong> Vendedor y Comprador. Físicos (mayores de edad) o Jurídicos (con representante legal).</div></li>
+        <li><div class="step-num">2</div><div><strong>Elementos Formales:</strong> Objeto (bien + precio), Consentimiento (libre, verbal o escrito), Causa (motivo de cada parte).</div></li>
+        <li><div class="step-num">3</div><div><strong>Elementos Materiales:</strong> El bien físico/derecho y el precio (dinero o equivalente: cheque, pagaré, letra de cambio).</div></li>
+        <li><div class="step-num">4</div><div><strong>La Forma:</strong> Verbal (válido salvo excepciones) o Escrito (lo no escrito = acuerdo verbal).</div></li>
+      </ul>
+
+      <h3 class="sub">Obligaciones de las Partes</h3>
+      <div class="concept-grid">
+        <div class="concept-card"><h4>🔵 Vendedor</h4><p>Custodiar mercancía · Entregar en fecha y lugar (24h si no pactado) · Garantizar que es legal, sin vicios ocultos · Entregas parciales: comprador puede rechazar.</p></div>
+        <div class="concept-card"><h4>🟠 Comprador</h4><p>Pagar en plazo y lugar · Intereses de demora si se retrasa · Recibir mercancía · No está obligado si llega tarde o defectuosa.</p></div>
+      </div>
+      <div class="info-block red">⏰ <strong>Plazos de devolución CRÍTICOS:</strong> <span class="danger">4 días</span> para defectos aparentes · <span class="danger">30 días</span> para vicios ocultos.</div>
+
+      <h3 class="sub">Contratos Especiales</h3>
+      <div class="concept-grid">
+        <div class="concept-card"><h4>A Plazos</h4><p>Pago inicial + resto fraccionado en &gt;3 meses. <strong>Obligatorio por escrito.</strong></p></div>
+        <div class="concept-card"><h4>De Suministro</h4><p>Entregas periódicas a precio pactado. Ej: agua, luz (contratos de adhesión).</p></div>
+        <div class="concept-card"><h4>Plaza a Plaza 🌍</h4><p>Mercancía viaja entre puntos geográficos. Usa <strong>Incoterms</strong> para definir quién paga transporte y asume riesgos.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOD 5: AMORTIZACIÓN CONTABLE -->
+  <div class="module" id="mod5">
+    <div class="module-header" onclick="toggleMod('mod5')">
+      <div class="module-icon" style="background:linear-gradient(135deg,#00d4aa22,#ffd16622)">📉</div>
+      <div class="module-title">Amortización Contable (de Activos)</div>
+      <div class="module-badge">Contabilidad</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <div class="info-block green">💡 <strong>¿Qué es amortizar?</strong> Reconocer contablemente que los activos fijos (maquinaria, vehículos…) pierden valor con el tiempo o uso. En lugar de registrar toda la pérdida al comprar, se reparte a lo largo de la vida útil.</div>
+
+      <h3 class="sub">Mecanismo Contable (Partida Doble)</h3>
+      <div class="concept-grid">
+        <div class="concept-card"><h4>① Gasto del Ejercicio</h4><p>Se "dota" una cuota anual de amortización como pérdida/gasto del período.</p></div>
+        <div class="concept-card"><h4>② Amortización Acumulada</h4><p>Cuenta negativa en el Activo que suma año a año la pérdida de valor total.</p></div>
+      </div>
+
+      <h3 class="sub">Conceptos Clave</h3>
+      <table class="compare-table">
+        <thead><tr><th>Concepto</th><th>Definición</th><th>Fórmula</th></tr></thead>
+        <tbody>
+          <tr><td class="tipo">Vida útil</td><td>Años estimados de productividad del activo</td><td>—</td></tr>
+          <tr><td class="tipo">Base de amortización</td><td>Valor real a repartir en el tiempo</td><td class="val">Valor inicial − Valor residual</td></tr>
+          <tr><td class="tipo">Tipo de amortización</td><td>% anual sobre la base amortizable</td><td class="val">1 / Vida útil × 100</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">3 Métodos de Amortización</h3>
+
+      <div class="module" style="margin-bottom:12px">
+        <div class="module-header" onclick="this.parentElement.classList.toggle('open')" style="cursor:pointer">
+          <div class="module-title" style="font-size:14px">① Lineal / Cuota Fija (el más común)</div>
+          <div class="module-arrow">▶</div>
+        </div>
+        <div class="module-body">
+          <div class="info-block">Misma cantidad se deprecia cada año. El activo pierde igual valor todos los períodos.</div>
+          <div class="formula-box"><div class="label">Cuota Anual Lineal</div>Cuota = (Valor Inicial − Valor Residual) / Años de vida útil</div>
+          <p style="font-size:13px;color:var(--text2);margin-top:10px">Ejemplo: Máquina 25.000€, residual 5.000€, 4 años → Cuota = (25.000−5.000)/4 = <span class="highlight">5.000€/año</span></p>
+        </div>
+      </div>
+
+      <div class="module" style="margin-bottom:12px">
+        <div class="module-header" onclick="this.parentElement.classList.toggle('open')" style="cursor:pointer">
+          <div class="module-title" style="font-size:14px">② Suma de Dígitos (acelerada o desacelerada)</div>
+          <div class="module-arrow">▶</div>
+        </div>
+        <div class="module-body">
+          <div class="info-block">Asigna un número a cada año. La cuota usa una fracción cuyo denominador = suma de todos los números.</div>
+          <div class="formula-box"><div class="label">Suma de Dígitos (4 años)</div>Denominador = 1+2+3+4 = 10<br>Año 1 (decreciente): 4/10 × Base<br>Año 2: 3/10 × Base · Año 3: 2/10 · Año 4: 1/10</div>
+          <div class="info-block yellow">⚠️ Decreciente = más amortización al inicio (activos que se desgastan rápido al principio). Creciente = más al final.</div>
+        </div>
+      </div>
+
+      <div class="module" style="margin-bottom:0">
+        <div class="module-header" onclick="this.parentElement.classList.toggle('open')" style="cursor:pointer">
+          <div class="module-title" style="font-size:14px">③ Técnica Funcional (variable por uso)</div>
+          <div class="module-arrow">▶</div>
+        </div>
+        <div class="module-body">
+          <div class="info-block">La depreciación depende del uso real: km recorridos, unidades fabricadas. Útil para gestión interna pero puede requerir ajustes fiscales a fin de año.</div>
+          <div class="formula-box"><div class="label">Cuota Funcional</div>Cuota = (Base amortizable / Total unidades vida útil) × Unidades del período</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOD 6: PORTER -->
+  <div class="module" id="mod6">
+    <div class="module-header" onclick="toggleMod('mod6')">
+      <div class="module-icon" style="background:linear-gradient(135deg,#ff6b6b22,#7c5cff22)">🏗️</div>
+      <div class="module-title">Las 5 Fuerzas de Porter</div>
+      <div class="module-badge">Estrategia</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <p style="font-size:13.5px;color:var(--text2);margin-bottom:16px;line-height:1.7">Modelo clave para analizar el nivel de competencia de una industria. Evalúa 5 dimensiones que determinan la rentabilidad potencial del sector.</p>
+      <div class="porter-ring">
+        <div class="porter-center">Rivalidad entre<br>competidores<br>actuales</div>
+        <div class="porter-node" data-tip="Empresas nuevas que podrían entrar al mercado">🚪 Amenaza de<br>nuevos<br>competidores</div>
+        <div class="porter-node" data-tip="Alternativas que satisfacen la misma necesidad">🔄 Amenaza de<br>sustitutos</div>
+        <div class="porter-node" data-tip="Poder de los que te venden materias primas">📦 Poder de<br>nego. de<br>proveedores</div>
+        <div class="porter-node" data-tip="Poder de tus clientes para presionar precios">👥 Poder de<br>nego. de<br>clientes</div>
+      </div>
+      <div class="concept-grid" style="margin-top:16px">
+        <div class="concept-card"><h4>Macroentorno</h4><p>Fuerzas NO controlables: económicas, tecnológicas, políticas, naturales, demográficas, culturales.</p></div>
+        <div class="concept-card"><h4>Microentorno</h4><p>Agentes cercanos que afectan directamente al mercado: competencia, proveedores, clientes.</p></div>
+      </div>
+      <div class="info-block">💡 La empresa funciona como un <strong>sistema abierto</strong>: Insumos → Proceso de Transformación → Outputs (bienes, servicios, utilidades) → Retroalimentación.</div>
+    </div>
+  </div>
+
+</div>
+<!-- fin #s-teoria -->
+
+
+<!-- ══════════════════ INCOTERMS ══════════════════ -->
+<div id="s-incoterms" class="section">
+  <h2 class="section-title">🌍 Incoterms en Transporte Internacional</h2>
+  <div class="info-block green">Los Incoterms (International Commercial Terms) son 11 términos estandarizados por la CCI que definen <strong>quién paga el transporte, los seguros y aduana</strong>, y desde qué punto el riesgo se transfiere del vendedor al comprador en el comercio internacional.</div>
+
+  <h3 class="sub" style="margin-top:20px">Para Cualquier Modo de Transporte</h3>
+
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">EXW</div>
+    <div><div class="incoterm-name">Ex Works — En Fábrica</div><div class="incoterm-detail">Mínima responsabilidad del vendedor</div></div>
+    <div class="incoterm-expand">El vendedor pone la mercancía a disposición del comprador en sus instalaciones (fábrica, almacén). El comprador asume TODOS los costos y riesgos desde el origen: carga, transporte, aduana exportación e importación, seguros. <br><br>🎯 <strong>Clave:</strong> Si el comprador es extranjero, puede tener dificultades para despachar aduana de exportación en el país del vendedor. En la práctica, mejor usar FCA.</div>
+  </div>
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">FCA</div>
+    <div><div class="incoterm-name">Free Carrier — Franco Transportista</div><div class="incoterm-detail">Vendedor entrega al transportista designado</div></div>
+    <div class="incoterm-expand">El vendedor entrega la mercancía al transportista o persona designada por el comprador, en un lugar acordado. El vendedor realiza el despacho de exportación. El riesgo se transfiere en ese momento.<br><br>🎯 <strong>Clave:</strong> Muy versátil, funciona para todos los modos de transporte incluyendo multimodal. El comprador paga el flete principal.</div>
+  </div>
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">CPT</div>
+    <div><div class="incoterm-name">Carriage Paid To — Transporte Pagado Hasta</div><div class="incoterm-detail">Vendedor paga flete hasta destino pero riesgo pasa antes</div></div>
+    <div class="incoterm-expand">El vendedor paga el transporte hasta el lugar de destino, pero el riesgo se transfiere cuando se entrega al primer transportista. El comprador asume el riesgo durante el viaje aunque el vendedor pagó el flete.<br><br>⚠️ Distinción importante: pago del flete ≠ momento de transferencia del riesgo.</div>
+  </div>
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">CIP</div>
+    <div><div class="incoterm-name">Carriage & Insurance Paid — Transporte y Seguro Pagados</div><div class="incoterm-detail">Como CPT + seguro obligatorio del vendedor (cobertura máxima)</div></div>
+    <div class="incoterm-expand">Igual que CPT pero el vendedor también debe contratar un seguro de transporte. A diferencia de CIF, el seguro en CIP debe ser de cobertura amplia (Institute Cargo Clauses A o similar).<br><br>🎯 <strong>Ideal para:</strong> mercancías de alto valor o cadenas de suministro complejas.</div>
+  </div>
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">DAP</div>
+    <div><div class="incoterm-name">Delivered at Place — Entregado en Lugar</div><div class="incoterm-detail">Vendedor entrega en destino, sin descarga ni aduana importación</div></div>
+    <div class="incoterm-expand">El vendedor asume todos los costos y riesgos hasta el lugar de destino acordado (sin descargar). El comprador asume la descarga y todos los trámites de importación.<br><br>🎯 <strong>Reemplaza a:</strong> DAT y DAF en versiones anteriores.</div>
+  </div>
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">DPU</div>
+    <div><div class="incoterm-name">Delivered at Place Unloaded — Entregado en Lugar Descargado</div><div class="incoterm-detail">Vendedor entrega y descarga en destino</div></div>
+    <div class="incoterm-expand">El vendedor entrega la mercancía en el lugar de destino acordado Y se hace cargo de la descarga. Es el único Incoterm donde el vendedor descarga. El comprador asume aduana importación.</div>
+  </div>
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">DDP</div>
+    <div><div class="incoterm-name">Delivered Duty Paid — Entregado con Derechos Pagados</div><div class="incoterm-detail">Máxima responsabilidad del vendedor</div></div>
+    <div class="incoterm-expand">El vendedor asume TODO: transporte, seguros, despacho de exportación, flete internacional, despacho de importación, aranceles, impuestos y entrega en destino. El comprador solo descarga.<br><br>⚠️ Si el vendedor no puede gestionar aduana de importación, usar DAP.</div>
+  </div>
+
+  <h3 class="sub" style="margin-top:24px">Solo para Transporte Marítimo / Fluvial</h3>
+
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">FAS</div>
+    <div><div class="incoterm-name">Free Alongside Ship — Franco al Costado del Buque</div><div class="incoterm-detail">Puerto de embarque del exportador</div></div>
+    <div class="incoterm-expand">El vendedor entrega cuando la mercancía está al costado del buque en el puerto de embarque. A partir de ahí, todos los costos y riesgos (carga, flete, seguro, aduana destino) son del comprador.<br><br>🎯 Para mercancías a granel o carga pesada.</div>
+  </div>
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">FOB</div>
+    <div><div class="incoterm-name">Free On Board — Franco a Bordo</div><div class="incoterm-detail">El más usado en comercio internacional</div></div>
+    <div class="incoterm-expand">El vendedor entrega la mercancía a bordo del buque en el puerto de embarque. El riesgo se transfiere cuando la mercancía está sobre la borda del barco. El comprador paga el flete y seguro desde ese punto.<br><br>💥 <strong>Ejercicio tipo:</strong> Si el precio FOB es 10.000€ y el flete cuesta 2.000€, el precio CFR = 12.000€. Si el seguro es 500€, el precio CIF = 12.500€.</div>
+  </div>
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">CFR</div>
+    <div><div class="incoterm-name">Cost & Freight — Costo y Flete</div><div class="incoterm-detail">Vendedor paga flete, comprador asume riesgo desde embarque</div></div>
+    <div class="incoterm-expand">El vendedor paga el flete hasta el puerto de destino pero el riesgo se transfiere cuando la mercancía está a bordo en origen. El comprador contrata y paga el seguro.<br><br>⚠️ Como CPT pero solo marítimo: el pago del flete no implica mantener el riesgo.</div>
+  </div>
+  <div class="incoterm-row" onclick="this.classList.toggle('open')">
+    <div class="incoterm-code">CIF</div>
+    <div><div class="incoterm-name">Cost, Insurance & Freight — Costo, Seguro y Flete</div><div class="incoterm-detail">CFR + seguro mínimo obligatorio del vendedor</div></div>
+    <div class="incoterm-expand">El vendedor paga flete y contrata un seguro mínimo (Institute Cargo Clauses C) hasta el puerto de destino. El riesgo sigue transfiriéndose en origen cuando la mercancía está a bordo.<br><br>💡 <strong>Diferencia con CIP:</strong> CIF es solo marítimo y el seguro es mínimo. CIP es multimodal y el seguro es amplio (máxima cobertura).</div>
+  </div>
+
+  <h3 class="sub" style="margin-top:24px">Tabla de Responsabilidades</h3>
+  <div style="overflow-x:auto">
+  <table class="compare-table">
+    <thead><tr><th>Incoterm</th><th>Aduana Export.</th><th>Flete Int.</th><th>Seguro</th><th>Aduana Import.</th><th>Descarga Destino</th></tr></thead>
+    <tbody>
+      <tr><td class="tipo">EXW</td><td>🔴 Comprador</td><td>🔴 Comprador</td><td>🔴 Comprador</td><td>🔴 Comprador</td><td>🔴 Comprador</td></tr>
+      <tr><td class="tipo">FCA/FAS/FOB</td><td>🟢 Vendedor</td><td>🔴 Comprador</td><td>🔴 Comprador</td><td>🔴 Comprador</td><td>🔴 Comprador</td></tr>
+      <tr><td class="tipo">CPT/CFR</td><td>🟢 Vendedor</td><td>🟢 Vendedor</td><td>🔴 Comprador</td><td>🔴 Comprador</td><td>🔴 Comprador</td></tr>
+      <tr><td class="tipo">CIP/CIF</td><td>🟢 Vendedor</td><td>🟢 Vendedor</td><td>🟢 Vendedor</td><td>🔴 Comprador</td><td>🔴 Comprador</td></tr>
+      <tr><td class="tipo">DAP/DPU</td><td>🟢 Vendedor</td><td>🟢 Vendedor</td><td>🟢 Vendedor</td><td>🔴 Comprador</td><td>DPU: 🟢 / DAP: 🔴</td></tr>
+      <tr><td class="tipo">DDP</td><td>🟢 Vendedor</td><td>🟢 Vendedor</td><td>🟢 Vendedor</td><td>🟢 Vendedor</td><td>🔴 Comprador</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="info-block yellow" style="margin-top:16px">🎯 <strong>Truco para ejercicios:</strong> Ubica el punto donde el riesgo cambia de manos. Todo lo anterior = vendedor. Todo lo posterior = comprador. FOB es el punto bisagra más frecuente en exámenes.</div>
+</div>
+
+
+<!-- ══════════════════ CALCULADORA ══════════════════ -->
+<div id="s-calc" class="section">
+  <h2 class="section-title">🔢 Calculadora de Amortización</h2>
+
+  <div class="calc-wrap">
+    <div class="calc-tabs">
+      <div class="calc-tab active" onclick="switchCalcTab('financiera',this)">💳 Financiera (Préstamos)</div>
+      <div class="calc-tab" onclick="switchCalcTab('contable',this)">📉 Contable (Activos)</div>
+      <div class="calc-tab" onclick="switchCalcTab('digitos',this)">🔢 Suma de Dígitos</div>
+    </div>
+
+    <!-- FINANCIERA -->
+    <div id="cp-financiera" class="calc-panel active">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6">Sistema Francés (cuota constante): la cuota siempre es la misma; varía la proporción entre capital e intereses.</p>
+      <div class="form-grid">
+        <div class="form-group"><label>Capital del Préstamo (€)</label><input type="number" id="f-capital" value="10000" min="1"></div>
+        <div class="form-group"><label>Tasa de Interés Anual (%)</label><input type="number" id="f-tasa" value="5" min="0.01" step="0.01"></div>
+        <div class="form-group"><label>Plazo Total</label><input type="number" id="f-periodos" value="12" min="1"></div>
+        <div class="form-group">
+          <label>Frecuencia de Pago</label>
+          <select id="f-freq">
+            <option value="12">Mensual</option>
+            <option value="4">Trimestral</option>
+            <option value="2">Semestral</option>
+            <option value="1" selected>Anual</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-calc" onclick="calcFinanciera()">⚡ Calcular Cuadro de Amortización</button>
+
+      <div id="r-financiera" class="result-box">
+        <div class="result-kpis" id="kpi-fin"></div>
+        <div class="amort-chart" id="chart-fin"></div>
+        <div class="chart-legend"><span><span class="leg-dot" style="background:var(--accent3)"></span>Capital</span><span><span class="leg-dot" style="background:var(--accent4)"></span>Intereses</span></div>
+        <div class="amort-table-wrap">
+          <table class="amort-table">
+            <thead><tr><th>Período</th><th>Cuota</th><th class="cap">Capital</th><th class="int">Intereses</th><th class="saldo">Saldo Pendiente</th></tr></thead>
+            <tbody id="tbody-fin"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTABLE -->
+    <div id="cp-contable" class="calc-panel">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6">Amortización lineal de activos fijos. La cuota anual es fija durante toda la vida útil del bien.</p>
+      <div class="form-grid">
+        <div class="form-group"><label>Valor Inicial del Activo (€)</label><input type="number" id="c-valor" value="25000" min="1"></div>
+        <div class="form-group"><label>Valor Residual / Final (€)</label><input type="number" id="c-residual" value="5000" min="0"></div>
+        <div class="form-group"><label>Vida Útil (años)</label><input type="number" id="c-vida" value="5" min="1"></div>
+        <div class="form-group"><label>Nombre del Activo (opcional)</label><input type="text" id="c-nombre" value="Maquinaria" placeholder="Maquinaria, Vehículo…"></div>
+      </div>
+      <button class="btn-calc" onclick="calcContable()">⚡ Calcular Cuadro de Amortización</button>
+
+      <div id="r-contable" class="result-box">
+        <div class="result-kpis" id="kpi-cont"></div>
+        <div class="amort-table-wrap">
+          <table class="amort-table">
+            <thead><tr><th>Año</th><th class="cap">Cuota Anual</th><th class="int">Amort. Acumulada</th><th class="saldo">Valor Contable</th></tr></thead>
+            <tbody id="tbody-cont"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMA DE DÍGITOS -->
+    <div id="cp-digitos" class="calc-panel">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6">Método acelerado (decreciente) o desacelerado (creciente) de amortización. Mayor depreciación al inicio o al final.</p>
+      <div class="form-grid">
+        <div class="form-group"><label>Valor Inicial (€)</label><input type="number" id="d-valor" value="20000" min="1"></div>
+        <div class="form-group"><label>Valor Residual (€)</label><input type="number" id="d-residual" value="2000" min="0"></div>
+        <div class="form-group"><label>Vida Útil (años)</label><input type="number" id="d-vida" value="4" min="2"></div>
+        <div class="form-group">
+          <label>Variante</label>
+          <select id="d-tipo">
+            <option value="dec">Decreciente (más al inicio)</option>
+            <option value="cre">Creciente (más al final)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-calc" onclick="calcDigitos()">⚡ Calcular</button>
+
+      <div id="r-digitos" class="result-box">
+        <div class="result-kpis" id="kpi-dig"></div>
+        <div class="amort-table-wrap">
+          <table class="amort-table">
+            <thead><tr><th>Año</th><th>Dígito</th><th>Fracción</th><th class="cap">Cuota</th><th class="int">Acumulada</th><th class="saldo">Valor Contable</th></tr></thead>
+            <tbody id="tbody-dig"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .calc-wrap -->
+</div>
+
+
+<!-- ══════════════════ QUIZ ══════════════════ -->
+<div id="s-quiz" class="section">
+  <h2 class="section-title">⚡ Quiz de Práctica</h2>
+  <p style="color:var(--text2);font-size:13.5px;margin-bottom:24px;line-height:1.6">Responde y obtén feedback inmediato. Cubre teoría, formas jurídicas, incoterms y amortización.</p>
+  <div id="quiz-container"></div>
+  <button class="btn-calc" style="margin-top:16px;max-width:240px" onclick="reiniciarQuiz()">🔄 Reiniciar Quiz</button>
+</div>
+
+
+<!-- ══════════════════ CHEAT SHEET ══════════════════ -->
+<div id="s-cheat" class="section">
+  <h2 class="section-title">📋 Cheat Sheet — Todo en un Vistazo</h2>
+
+  <div class="module open" id="ch1">
+    <div class="module-header" onclick="toggleMod('ch1')">
+      <div class="module-icon" style="background:var(--grad1);opacity:.7">🔑</div>
+      <div class="module-title">Fórmulas Esenciales</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <div class="formula-box"><div class="label">Cuota Sistema Francés</div>C = (V × i) / [1 − (1+i)^−n]</div>
+      <div class="formula-box"><div class="label">Intereses del período</div>I = Saldo Pendiente × i</div>
+      <div class="formula-box"><div class="label">Amortización de capital</div>A = C − I</div>
+      <div class="formula-box"><div class="label">Nuevo saldo</div>Saldo nuevo = Saldo anterior − A</div>
+      <div class="formula-box"><div class="label">Cuota Lineal</div>Cuota = (V.Inicial − V.Residual) / Años vida útil</div>
+      <div class="formula-box"><div class="label">Base Amortizable</div>Base = Valor Inicial − Valor Residual</div>
+      <div class="formula-box"><div class="label">Tipo de amortización</div>Tipo % = (1 / Vida útil) × 100</div>
+    </div>
+  </div>
+
+  <div class="module" id="ch2">
+    <div class="module-header" onclick="toggleMod('ch2')">
+      <div class="module-icon" style="background:rgba(0,212,170,.15)">💰</div>
+      <div class="module-title">Capitales Mínimos — Formas Jurídicas</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <div class="concept-grid">
+        <div class="concept-card"><h4>E. Individual / SCP / CB</h4><p class="highlight">0€ — Sin capital mínimo</p></div>
+        <div class="concept-card"><h4>S.R.L.</h4><p><span class="highlight">3.005,06€</span> — Capital en participaciones</p></div>
+        <div class="concept-card"><h4>S.A.</h4><p><span class="highlight">60.101,21€</span> — Solo 25% al inicio</p></div>
+        <div class="concept-card"><h4>S.A. Desembolso mínimo</h4><p><span class="warn">15.025,30€</span> — 25% de 60.101,21€</p></div>
+      </div>
+      <div class="info-block">ITP al constituir: <strong>1% del capital social</strong> mediante Modelo 600 (plazo: 30 días hábiles desde notaría).</div>
+    </div>
+  </div>
+
+  <div class="module" id="ch3">
+    <div class="module-header" onclick="toggleMod('ch3')">
+      <div class="module-icon" style="background:rgba(255,209,102,.15)">⏰</div>
+      <div class="module-title">Plazos Críticos que Entran en Examen</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <ul class="step-list">
+        <li><div class="step-num" style="background:var(--grad3)">!</div><div><strong>4 días</strong> — Devolución por defectos aparentes en compraventa</div></li>
+        <li><div class="step-num" style="background:var(--grad3)">!</div><div><strong>30 días</strong> — Devolución por vicios ocultos en compraventa</div></li>
+        <li><div class="step-num" style="background:var(--grad1)">!</div><div><strong>24 horas</strong> — Plazo de entrega si no se pactó lugar ni fecha</div></li>
+        <li><div class="step-num" style="background:var(--grad1)">!</div><div><strong>3 meses</strong> — Validez certificado negativo del nombre</div></li>
+        <li><div class="step-num" style="background:var(--grad1)">!</div><div><strong>30 días hábiles</strong> — Para pagar el ITP tras la notaría</div></li>
+        <li><div class="step-num" style="background:var(--grad1)">!</div><div><strong>2 meses</strong> — Registro Mercantil para S.L.</div></li>
+        <li><div class="step-num" style="background:var(--grad1)">!</div><div><strong>1 mes</strong> — Registro Mercantil para S.A.</div></li>
+        <li><div class="step-num" style="background:var(--grad1)">!</div><div><strong>6 meses</strong> — Validez del CIF provisional</div></li>
+        <li><div class="step-num" style="background:var(--grad2)">!</div><div><strong>3 meses</strong> — Compraventa a plazos requiere más de 3 meses. Obligatorio por escrito.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="module" id="ch4">
+    <div class="module-header" onclick="toggleMod('ch4')">
+      <div class="module-icon" style="background:rgba(124,92,255,.15)">🌍</div>
+      <div class="module-title">Incoterms — Resumen Express</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <div class="concept-grid">
+        <div class="concept-card"><h4>🔴 Mínimo vendedor</h4><p><strong>EXW</strong> — Todo lo paga el comprador desde fábrica.</p></div>
+        <div class="concept-card"><h4>🟡 Punto de embarque</h4><p><strong>FCA, FAS, FOB</strong> — Vendedor llega al punto de salida.</p></div>
+        <div class="concept-card"><h4>🔵 Vendedor paga flete</h4><p><strong>CPT, CFR, CIP, CIF</strong> — Flete pagado por vendedor pero riesgo pasa antes.</p></div>
+        <div class="concept-card"><h4>🟢 Máximo vendedor</h4><p><strong>DDP</strong> — Vendedor asume todo hasta destino con aduana incluida.</p></div>
+      </div>
+      <div class="info-block yellow">🎯 <strong>FOB + Flete = CFR · CFR + Seguro = CIF</strong> — Esta cadena es la más frecuente en ejercicios de cálculo de precio.</div>
+    </div>
+  </div>
+
+  <div class="module" id="ch5">
+    <div class="module-header" onclick="toggleMod('ch5')">
+      <div class="module-icon" style="background:rgba(255,107,107,.15)">📊</div>
+      <div class="module-title">Reservas Obligatorias — Quién Debe Cuánto</div>
+      <div class="module-arrow">▶</div>
+    </div>
+    <div class="module-body">
+      <table class="compare-table">
+        <thead><tr><th>Forma Jurídica</th><th>Fondo/Reserva</th><th>% Beneficio</th><th>¿Cuándo?</th></tr></thead>
+        <tbody>
+          <tr><td class="tipo">S.R.L.</td><td>Reserva Legal</td><td class="val">Hasta cubrir 20% del capital</td><td>Antes de dividendos</td></tr>
+          <tr><td class="tipo">S.A.</td><td>Reserva Legal</td><td class="val">10%/año hasta 20% del capital</td><td>Antes de dividendos</td></tr>
+          <tr><td class="tipo">Soc. Laboral</td><td>Fondo de Reserva Obligatoria</td><td class="val danger">10% de c/ejercicio</td><td>Cada año sin excepción</td></tr>
+          <tr><td class="tipo">Cooperativa</td><td>Fondo de Reserva</td><td class="val danger">50% de beneficios</td><td>Más estricto del sistema</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+</main>
+</div><!-- .layout -->
+
+<script>
+// ── NAV ──
+function goTo(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => { if(n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active'); });
+  document.querySelectorAll('.pill').forEach(p => { if(p.getAttribute('onclick') && p.getAttribute('onclick').includes("'"+id+"'")) p.classList.add('active'); });
+}
+
+function toggleMod(id) {
+  const el = document.getElementById(id);
+  if(el) el.classList.toggle('open');
+}
+
+// ── CALC TABS ──
+function switchCalcTab(id, el) {
+  document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('cp-'+id).classList.add('active');
+}
+
+// ── FINANCIERA ──
+function calcFinanciera() {
+  const V = parseFloat(document.getElementById('f-capital').value);
+  const tasaAnual = parseFloat(document.getElementById('f-tasa').value) / 100;
+  const n = parseInt(document.getElementById('f-periodos').value);
+  const freq = parseInt(document.getElementById('f-freq').value);
+  const i = tasaAnual / freq;
+
+  const C = (V * i) / (1 - Math.pow(1+i, -n));
+
+  let saldo = V;
+  let totalInt = 0, totalCap = 0;
+  const rows = [];
+
+  for (let k = 1; k <= n; k++) {
+    const intP = saldo * i;
+    const capP = C - intP;
+    saldo = Math.max(0, saldo - capP);
+    totalInt += intP; totalCap += capP;
+    rows.push([k, C, capP, intP, saldo]);
+  }
+
+  // KPIs
+  const kd = document.getElementById('kpi-fin');
+  kd.innerHTML = `
+    <div class="kpi"><div class="kpi-label">Cuota ${['','Mens.','','Trim.','','','Semi.','','','','','','An.'][freq] || ''}</div><div class="kpi-val">${fmt(C)}</div></div>
+    <div class="kpi"><div class="kpi-label">Total Pagado</div><div class="kpi-val yellow">${fmt(C*n)}</div></div>
+    <div class="kpi"><div class="kpi-label">Total Intereses</div><div class="kpi-val red">${fmt(totalInt)}</div></div>
+    <div class="kpi"><div class="kpi-label">Capital</div><div class="kpi-val blue">${fmt(V)}</div></div>
+  `;
+
+  // Chart
+  const chart = document.getElementById('chart-fin');
+  const maxV = Math.max(...rows.map(r => r[2]+r[3]));
+  chart.innerHTML = rows.map(r => `
+    <div class="amort-bar-group">
+      <div class="amort-bar cap-bar" style="height:${(r[2]/maxV*110).toFixed(1)}px" title="Capital: ${fmt(r[2])}"></div>
+      <div class="amort-bar int-bar" style="height:${(r[3]/maxV*110).toFixed(1)}px" title="Interés: ${fmt(r[3])}"></div>
+    </div>
+  `).join('');
+
+  // Table
+  const tbody = document.getElementById('tbody-fin');
+  const labels = ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${r[0]}</td>
+      <td>${fmt(r[1])}</td>
+      <td class="cap">${fmt(r[2])}</td>
+      <td class="int">${fmt(r[3])}</td>
+      <td class="saldo">${fmt(r[4])}</td>
+    </tr>
+  `).join('') + `
+    <tr>
+      <td>TOTAL</td>
+      <td>${fmt(C*n)}</td>
+      <td class="cap">${fmt(totalCap)}</td>
+      <td class="int">${fmt(totalInt)}</td>
+      <td class="saldo">0,00 €</td>
+    </tr>
+  `;
+
+  document.getElementById('r-financiera').classList.add('show');
+}
+
+// ── CONTABLE ──
+function calcContable() {
+  const vi = parseFloat(document.getElementById('c-valor').value);
+  const vr = parseFloat(document.getElementById('c-residual').value);
+  const n = parseInt(document.getElementById('c-vida').value);
+  const nombre = document.getElementById('c-nombre').value || 'Activo';
+  const base = vi - vr;
+  const cuota = base / n;
+  const tipo = (1/n*100).toFixed(2);
+
+  const kd = document.getElementById('kpi-cont');
+  kd.innerHTML = `
+    <div class="kpi"><div class="kpi-label">Base Amortizable</div><div class="kpi-val">${fmt(base)}</div></div>
+    <div class="kpi"><div class="kpi-label">Cuota Anual</div><div class="kpi-val">${fmt(cuota)}</div></div>
+    <div class="kpi"><div class="kpi-label">Tipo Amort.</div><div class="kpi-val yellow">${tipo}%</div></div>
+    <div class="kpi"><div class="kpi-label">Valor Residual</div><div class="kpi-val blue">${fmt(vr)}</div></div>
+  `;
+
+  let acum = 0;
+  let vc = vi;
+  const tbody = document.getElementById('tbody-cont');
+  let rows = `<tr><td>0 (Compra)</td><td class="cap">—</td><td class="int">—</td><td class="saldo">${fmt(vi)}</td></tr>`;
+  for (let k = 1; k <= n; k++) {
+    acum += cuota;
+    vc -= cuota;
+    rows += `<tr><td>${k}</td><td class="cap">${fmt(cuota)}</td><td class="int">${fmt(acum)}</td><td class="saldo">${fmt(vc)}</td></tr>`;
+  }
+  rows += `<tr><td>TOTAL</td><td class="cap">${fmt(base)}</td><td class="int">${fmt(base)}</td><td class="saldo">${fmt(vr)}</td></tr>`;
+  tbody.innerHTML = rows;
+  document.getElementById('r-contable').classList.add('show');
+}
+
+// ── DÍGITOS ──
+function calcDigitos() {
+  const vi = parseFloat(document.getElementById('d-valor').value);
+  const vr = parseFloat(document.getElementById('d-residual').value);
+  const n = parseInt(document.getElementById('d-vida').value);
+  const tipo = document.getElementById('d-tipo').value;
+  const base = vi - vr;
+
+  const suma = n*(n+1)/2;
+  const digits = [];
+  for (let k = 1; k <= n; k++) digits.push(tipo === 'dec' ? (n-k+1) : k);
+
+  const kd = document.getElementById('kpi-dig');
+  kd.innerHTML = `
+    <div class="kpi"><div class="kpi-label">Base Amortizable</div><div class="kpi-val">${fmt(base)}</div></div>
+    <div class="kpi"><div class="kpi-label">Suma de Dígitos</div><div class="kpi-val yellow">${suma}</div></div>
+    <div class="kpi"><div class="kpi-label">Variante</div><div class="kpi-val blue">${tipo==='dec'?'Decreciente':'Creciente'}</div></div>
+  `;
+
+  let acum = 0; let vc = vi;
+  const tbody = document.getElementById('tbody-dig');
+  let rows = '';
+  for (let k = 0; k < n; k++) {
+    const d = digits[k];
+    const cuota = (d / suma) * base;
+    acum += cuota; vc -= cuota;
+    rows += `<tr><td>${k+1}</td><td>${d}</td><td>${d}/${suma}</td><td class="cap">${fmt(cuota)}</td><td class="int">${fmt(acum)}</td><td class="saldo">${fmt(vc)}</td></tr>`;
+  }
+  rows += `<tr><td>TOTAL</td><td>—</td><td>1</td><td class="cap">${fmt(base)}</td><td class="int">${fmt(base)}</td><td class="saldo">${fmt(vr)}</td></tr>`;
+  tbody.innerHTML = rows;
+  document.getElementById('r-digitos').classList.add('show');
+}
+
+function fmt(n) {
+  return n.toLocaleString('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €';
+}
+
+// ── QUIZ ──
+const quizData = [
+  { q: "¿Qué diferencia a la compraventa mercantil de la civil?", opts: ["El precio del bien", "La intención de revender para obtener lucro", "Que sea por escrito", "El número de socios"], correct: 1, exp: "La compraventa mercantil ocurre cuando el comprador adquiere bienes muebles con intención de revenderlos (tal cual o transformados) para obtener un beneficio." },
+  { q: "¿Cuántos días tiene el comprador para devolver mercancía con defectos aparentes?", opts: ["24 horas", "7 días", "4 días", "30 días"], correct: 2, exp: "El plazo es de 4 días para defectos aparentes y 30 días para vicios ocultos." },
+  { q: "¿Qué capital mínimo exige la Sociedad Anónima (S.A.)?", opts: ["3.005,06€", "60.101,21€", "1.000€", "12.020,24€"], correct: 1, exp: "La S.A. requiere 60.101,21€ aunque se puede arrancar desembolsando solo el 25% (≈15.025€)." },
+  { q: "En el Sistema Francés de amortización, ¿qué ocurre con los intereses a lo largo del tiempo?", opts: ["Son constantes", "Aumentan progresivamente", "Disminuyen porque el saldo pendiente baja", "Se calculan sobre el capital inicial"], correct: 2, exp: "Al reducirse el saldo pendiente cada período, los intereses calculados (I = Saldo × i) también disminuyen. Hacia el final, casi toda la cuota es capital." },
+  { q: "¿Qué Incoterm exige el mayor esfuerzo al vendedor?", opts: ["EXW", "FOB", "CIF", "DDP"], correct: 3, exp: "DDP (Delivered Duty Paid) exige que el vendedor asuma todos los costos: transporte, seguros, aduana de exportación E importación. El comprador solo descarga." },
+  { q: "¿Cuál es la fórmula de la cuota en amortización financiera sistema francés?", opts: ["C = V × i × n", "C = (V × i) / [1 − (1+i)^−n]", "C = V / n", "C = V × (1+i)^n"], correct: 1, exp: "La fórmula del sistema francés es C = (V × i) / [1 − (1+i)^−n], donde V=capital, i=tasa período, n=número de períodos." },
+  { q: "¿Qué porcentaje de los beneficios debe destinar obligatoriamente una Cooperativa a su Fondo de Reserva?", opts: ["10%", "20%", "33%", "50%"], correct: 3, exp: "Las Cooperativas deben destinar el 50% de sus beneficios al Fondo de Reserva, la exigencia más alta del sistema." },
+  { q: "El Incoterm FOB significa:", opts: ["El vendedor paga hasta destino", "El riesgo pasa al comprador cuando la mercancía está a bordo del buque", "El seguro lo contrata el vendedor", "El comprador paga el despacho de exportación"], correct: 1, exp: "FOB (Free On Board): el vendedor paga hasta poner la mercancía a bordo en puerto de origen. Desde ese momento el riesgo y los costos son del comprador." },
+  { q: "¿Cuál es la BASE DE AMORTIZACIÓN de un activo que costó 30.000€ y tiene un valor residual de 6.000€?", opts: ["30.000€", "6.000€", "24.000€", "36.000€"], correct: 2, exp: "Base = Valor Inicial − Valor Residual = 30.000 − 6.000 = 24.000€. Esta es la cantidad que se repartirá a lo largo de la vida útil." },
+  { q: "¿Cuánto tiempo tiene el Registrador Mercantil para inscribir una S.L. tras la escritura notarial?", opts: ["1 mes", "2 meses", "30 días hábiles", "3 meses"], correct: 1, exp: "Para S.L. el plazo es 2 meses. Para S.A. es 1 mes. Tras la inscripción, la empresa adquiere personalidad jurídica oficial." },
+  { q: "¿Qué es la TAE?", opts: ["El tipo de interés nominal", "El coste real incluyendo TIN + comisiones + plazos", "La amortización acumulada total", "El tipo impositivo del IS"], correct: 1, exp: "La TAE (Tasa Anual Equivalente) incluye el TIN, las comisiones y los plazos. Es el coste real o rendimiento anual. Siempre debes comparar por TAE, nunca solo por TIN." },
+  { q: "¿Qué diferencia CIF de CIP?", opts: ["Son iguales", "CIF es solo marítimo con seguro mínimo; CIP es multimodal con seguro amplio", "CIP es solo marítimo", "CIF cubre más seguro que CIP"], correct: 1, exp: "CIF = Cost, Insurance & Freight (solo marítimo, seguro mínimo ICC C). CIP = Carriage & Insurance Paid (multimodal, seguro amplio ICC A)." },
+];
+
+let quizState = [];
+function reiniciarQuiz() {
+  quizState = quizData.map(() => ({ answered: false }));
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const c = document.getElementById('quiz-container');
+  c.innerHTML = quizData.map((q, qi) => `
+    <div class="quiz-card" id="qc-${qi}">
+      <div class="quiz-q"><strong>${qi+1}.</strong> ${q.q}</div>
+      <div class="quiz-opts">
+        ${q.opts.map((o, oi) => `<button class="quiz-opt" onclick="responder(${qi},${oi})" id="qo-${qi}-${oi}">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qf-${qi}"></div>
+    </div>
+  `).join('');
+}
+
+function responder(qi, oi) {
+  if(quizState[qi].answered) return;
+  quizState[qi].answered = true;
+  const q = quizData[qi];
+  const opts = document.querySelectorAll(`#qc-${qi} .quiz-opt`);
+  opts.forEach((o,i) => {
+    o.disabled = true;
+    if(i === q.correct) o.classList.add('correct');
+    else if(i === oi) o.classList.add('wrong');
+  });
+  const fb = document.getElementById('qf-'+qi);
+  if(oi === q.correct) {
+    fb.className = 'quiz-feedback show ok';
+    fb.innerHTML = '✅ ¡Correcto! ' + q.exp;
+  } else {
+    fb.className = 'quiz-feedback show fail';
+    fb.innerHTML = '❌ Incorrecto. ' + q.exp;
+  }
+}
+
+reiniciarQuiz();
+</script>
+</body>
+</html>
